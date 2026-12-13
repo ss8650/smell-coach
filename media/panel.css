@@ -1,0 +1,560 @@
+/* SmellCoach finding panel. Only VS Code theme variables, so the page
+   follows light, dark and high-contrast themes. In high contrast,
+   --vscode-contrastBorder is set and outlines every boxed element. */
+
+body {
+	padding: 0 20px 24px;
+	color: var(--vscode-foreground);
+	background-color: var(--vscode-editor-background);
+	font-family: var(--vscode-font-family);
+	font-size: var(--vscode-font-size);
+	font-weight: var(--vscode-font-weight);
+	line-height: 1.5;
+}
+
+main {
+	max-width: 860px;
+}
+
+/* Header */
+
+.header {
+	padding: 16px 0 12px;
+	border-bottom: 1px solid var(--vscode-panel-border, var(--vscode-contrastBorder, transparent));
+}
+
+.heading {
+	margin: 0 0 4px;
+	font-size: 1.5em;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.smell-code {
+	margin-left: 4px;
+	padding: 1px 6px;
+	border: 1px solid var(--vscode-contrastBorder, transparent);
+	border-radius: 2px;
+	color: var(--vscode-badge-foreground);
+	background-color: var(--vscode-badge-background);
+	font-family: var(--vscode-editor-font-family);
+	font-size: 0.6em;
+	font-weight: normal;
+	vertical-align: middle;
+}
+
+.message {
+	margin: 0 0 8px;
+}
+
+.facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	align-items: center;
+	color: var(--vscode-descriptionForeground);
+}
+
+/* Controls */
+
+.link {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	padding: 0;
+	border: none;
+	color: var(--vscode-textLink-foreground);
+	background: none;
+	font: inherit;
+	cursor: pointer;
+}
+
+.link:hover,
+.link:active {
+	color: var(--vscode-textLink-activeForeground);
+	text-decoration: underline;
+}
+
+.button {
+	padding: 4px 12px;
+	border: 1px solid var(--vscode-button-border, var(--vscode-contrastBorder, transparent));
+	border-radius: 2px;
+	color: var(--vscode-button-foreground);
+	background-color: var(--vscode-button-background);
+	font: inherit;
+	cursor: pointer;
+}
+
+.button:hover {
+	background-color: var(--vscode-button-hoverBackground);
+}
+
+.button.secondary {
+	color: var(--vscode-button-secondaryForeground);
+	background-color: var(--vscode-button-secondaryBackground);
+}
+
+.button.secondary:hover {
+	background-color: var(--vscode-button-secondaryHoverBackground);
+}
+
+/* Unavailable controls stay focusable (aria-disabled) so focus is stable. */
+.button[aria-disabled='true'] {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.button[aria-disabled='true']:hover {
+	background-color: var(--vscode-button-secondaryBackground);
+}
+
+.button:not(.secondary)[aria-disabled='true']:hover {
+	background-color: var(--vscode-button-background);
+}
+
+.link:focus-visible,
+.button:focus-visible,
+summary:focus-visible,
+.section-heading:focus-visible,
+a:focus-visible {
+	outline: 1px solid var(--vscode-focusBorder);
+	outline-offset: 2px;
+}
+
+/* Notices */
+
+.notice {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	margin: 12px 0 0;
+	padding: 8px 12px;
+	border: 1px solid var(--vscode-contrastBorder, transparent);
+	border-left-width: 3px;
+	border-radius: 2px;
+	background-color: var(--vscode-textBlockQuote-background);
+}
+
+.notice .codicon {
+	margin-top: 2px;
+}
+
+.notice-warning {
+	border-left-color: var(--vscode-editorWarning-foreground);
+}
+
+.notice-warning .codicon {
+	color: var(--vscode-editorWarning-foreground);
+}
+
+.notice-info {
+	border-left-color: var(--vscode-editorInfo-foreground);
+}
+
+.notice-info .codicon {
+	color: var(--vscode-editorInfo-foreground);
+}
+
+.notice-error {
+	border-left-color: var(--vscode-editorError-foreground);
+}
+
+.notice-error .codicon {
+	color: var(--vscode-editorError-foreground);
+}
+
+.notice-detail,
+.muted {
+	color: var(--vscode-descriptionForeground);
+}
+
+.muted {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+/* Documentation */
+
+.documentation {
+	margin-top: 20px;
+}
+
+.documentation-label {
+	margin: 0 0 8px;
+	color: var(--vscode-descriptionForeground);
+	font-size: 0.85em;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+	margin: 1.4em 0 0.5em;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.markdown-body h3 {
+	font-size: 1.25em;
+}
+
+.markdown-body h4 {
+	font-size: 1.1em;
+}
+
+.markdown-body > :first-child {
+	margin-top: 0;
+}
+
+.markdown-body a {
+	color: var(--vscode-textLink-foreground);
+}
+
+.markdown-body a:hover,
+.markdown-body a:active {
+	color: var(--vscode-textLink-activeForeground);
+}
+
+.markdown-body code {
+	color: var(--vscode-textPreformat-foreground);
+	background-color: var(--vscode-textPreformat-background);
+	border-radius: 3px;
+	padding: 1px 4px;
+	font-family: var(--vscode-editor-font-family);
+	font-size: 0.95em;
+}
+
+.markdown-body pre {
+	overflow-x: auto;
+	padding: 12px 16px;
+	border: 1px solid var(--vscode-contrastBorder, transparent);
+	border-radius: 3px;
+	background-color: var(--vscode-textCodeBlock-background);
+}
+
+.markdown-body pre code {
+	padding: 0;
+	color: var(--vscode-editor-foreground);
+	background: none;
+	font-size: var(--vscode-editor-font-size);
+	line-height: 1.45;
+}
+
+.markdown-body blockquote {
+	margin: 0;
+	padding: 0 12px;
+	border-left: 3px solid var(--vscode-textBlockQuote-border);
+	background-color: var(--vscode-textBlockQuote-background);
+}
+
+.message code {
+	color: var(--vscode-textPreformat-foreground);
+	background-color: var(--vscode-textPreformat-background);
+	border-radius: 3px;
+	padding: 1px 4px;
+	font-family: var(--vscode-editor-font-family);
+}
+
+/* highlight.js tokens, coloured with the theme's own token colours so each
+   theme (high contrast included) keeps its contrast. */
+
+.hljs-keyword,
+.hljs-built_in,
+.hljs-literal,
+.hljs-meta {
+	color: var(--vscode-debugTokenExpression-name);
+}
+
+.hljs-string,
+.hljs-subst {
+	color: var(--vscode-debugTokenExpression-string);
+}
+
+.hljs-number {
+	color: var(--vscode-debugTokenExpression-number);
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-title.class_ {
+	color: var(--vscode-symbolIcon-functionForeground);
+}
+
+.hljs-params,
+.hljs-variable,
+.hljs-attr {
+	color: var(--vscode-debugTokenExpression-value);
+}
+
+.hljs-comment {
+	color: var(--vscode-descriptionForeground);
+	font-style: italic;
+}
+
+.hljs-type {
+	color: var(--vscode-debugTokenExpression-type, var(--vscode-symbolIcon-classForeground));
+}
+
+/* Explain and Suggest change */
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.investigation {
+	margin-top: 20px;
+	padding-top: 12px;
+	border-top: 1px solid var(--vscode-panel-border, var(--vscode-contrastBorder, transparent));
+}
+
+.section-heading {
+	margin: 0 0 8px;
+	font-size: 1.15em;
+	font-weight: 600;
+}
+
+.section-heading:focus {
+	outline: none;
+}
+
+.section-heading:focus-visible {
+	outline: 1px solid var(--vscode-focusBorder);
+}
+
+.label {
+	margin: 16px 0 4px;
+	color: var(--vscode-descriptionForeground);
+	font-size: 0.85em;
+	font-weight: 600;
+}
+
+.result-text > :first-child {
+	margin-top: 0;
+}
+
+.result-text > :last-child {
+	margin-bottom: 0;
+}
+
+.verdict {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	margin: 0 0 8px;
+	font-weight: 600;
+}
+
+.verdict .codicon {
+	color: var(--vscode-editorInfo-foreground);
+}
+
+.progress {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.progress-text {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 8px;
+	align-items: center;
+	margin: 0;
+	min-width: 0;
+}
+
+.progress-current {
+	color: var(--vscode-descriptionForeground);
+	overflow-wrap: anywhere;
+}
+
+.path {
+	font-family: var(--vscode-editor-font-family);
+	font-size: 0.95em;
+	overflow-wrap: anywhere;
+}
+
+.evidence,
+.files,
+.checks,
+.steps,
+.saved-files {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.evidence li,
+.files li,
+.saved-files li {
+	padding: 2px 0;
+}
+
+.evidence-link {
+	align-items: flex-start;
+	text-align: left;
+}
+
+.evidence-link .codicon {
+	margin-top: 2px;
+}
+
+.check,
+.step {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+	padding: 2px 0;
+}
+
+.check .codicon,
+.step .codicon {
+	flex: none;
+	margin-top: 2px;
+}
+
+.check-text,
+.step-text {
+	min-width: 0;
+}
+
+.step-origin {
+	margin-left: 6px;
+	padding: 0 5px;
+	border-radius: 3px;
+	font-size: 0.85em;
+	color: var(--vscode-badge-foreground);
+	background: var(--vscode-badge-background);
+}
+
+.check-status,
+.check-detail,
+.step-target {
+	color: var(--vscode-descriptionForeground);
+}
+
+.check-detail,
+.step-target,
+.block {
+	display: block;
+	overflow-wrap: anywhere;
+}
+
+.check-passed .codicon {
+	color: var(--vscode-testing-iconPassed);
+}
+
+.check-failed .codicon,
+.step-failed .codicon {
+	color: var(--vscode-testing-iconFailed);
+}
+
+.check-notRun .codicon,
+.step-cancelled .codicon,
+.step-succeeded .codicon {
+	color: var(--vscode-descriptionForeground);
+}
+
+.preview {
+	margin-top: 12px;
+}
+
+.preview .muted {
+	display: block;
+	margin: 6px 0 0;
+}
+
+.small {
+	font-size: 0.9em;
+}
+
+.notice-success {
+	border-left-color: var(--vscode-testing-iconPassed);
+}
+
+.notice-success .codicon {
+	color: var(--vscode-testing-iconPassed);
+}
+
+.notice-progress {
+	border-left-color: var(--vscode-progressBar-background);
+}
+
+.notice-text {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.saved-files {
+	margin-top: 4px;
+}
+
+/* Disclosures: steps, and the documentation once an explanation exists. */
+
+.disclosure {
+	margin-top: 12px;
+}
+
+.disclosure > summary {
+	width: fit-content;
+	color: var(--vscode-descriptionForeground);
+	cursor: pointer;
+}
+
+.disclosure > summary:hover {
+	color: var(--vscode-foreground);
+}
+
+.disclosure[open] > summary {
+	margin-bottom: 6px;
+}
+
+.documentation-disclosure > summary.documentation-label {
+	margin: 0;
+}
+
+.documentation-disclosure[open] > summary.documentation-label {
+	margin-bottom: 8px;
+}
+
+/* For assistive technology only. */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.codicon-modifier-spin {
+		animation: none;
+	}
+}
+
+/* Narrow panels: less padding, nothing runs off the edge. */
+@media (max-width: 360px) {
+	body {
+		padding: 0 12px 16px;
+	}
+
+	.heading {
+		font-size: 1.3em;
+	}
+
+	.markdown-body pre {
+		padding: 8px 10px;
+	}
+}

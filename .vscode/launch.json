@@ -1,0 +1,88 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Extension (Ollama)",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}", "${workspaceFolder}/../smell-coach-booth"],
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "env": {
+        "SMELL_COACH_MODEL_PROVIDER": "local"
+      },
+      "preLaunchTask": "${defaultBuildTask}"
+    },
+    {
+      "name": "Run Extension (OpenAI)",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}", "${workspaceFolder}/../smell-coach-booth"],
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "env": {
+        "SMELL_COACH_MODEL_PROVIDER": "hosted",
+        "SMELL_COACH_API_KEY": "${env:OPENAI_API_KEY}"
+      },
+      "preLaunchTask": "${defaultBuildTask}"
+    },
+    {
+      "name": "Run Extension (OpenAI, model-chosen steps)",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}", "${workspaceFolder}/../smell-coach-booth"],
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "env": {
+        "SMELL_COACH_MODEL_PROVIDER": "hosted",
+        "SMELL_COACH_API_KEY": "${env:OPENAI_API_KEY}",
+        "SMELL_COACH_MODEL_STEPS": "3"
+      },
+      "preLaunchTask": "${defaultBuildTask}"
+    },
+    {
+      "name": "Run Extension (OpenAI, model-directed)",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}", "${workspaceFolder}/../smell-coach-booth"],
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "env": {
+        "SMELL_COACH_MODEL_PROVIDER": "hosted",
+        "SMELL_COACH_API_KEY": "${env:OPENAI_API_KEY}",
+        "SMELL_COACH_MODEL_DIRECTED": "1",
+        "SMELL_COACH_MODEL_STEPS": "12"
+      },
+      "preLaunchTask": "${defaultBuildTask}"
+    },
+    {
+      "name": "Run Extension (switch in Settings)",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}", "${workspaceFolder}/../smell-coach-booth"],
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "env": {
+        "SMELL_COACH_API_KEY": "${env:OPENAI_API_KEY}"
+      },
+      "preLaunchTask": "${defaultBuildTask}"
+    },
+    {
+      "name": "Run Extension (Ollama, Reek booth)",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}", "${workspaceFolder}/../smell-coach-reek-booth"],
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "env": {
+        "SMELL_COACH_MODEL_PROVIDER": "local"
+      },
+      "preLaunchTask": "${defaultBuildTask}"
+    },
+    {
+      "name": "Run Extension (fixture)",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}", "${workspaceFolder}/.vscode-test/fixture-workspace"],
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "env": {
+        "SMELL_COACH_FIXTURE": "test/fixtures/scenarios/integration"
+      },
+      "preLaunchTask": "${defaultBuildTask}"
+    }
+  ]
+}

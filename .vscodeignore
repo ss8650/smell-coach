@@ -1,0 +1,10 @@
+**
+!dist/extension.js
+!dist/webview/panel.js
+!media/panel.css
+!package.json
+!README.md
+!LICENSE
+!node_modules/@vscode/codicons/dist/codicon.css
+!node_modules/@vscode/codicons/dist/codicon.ttf
+!node_modules/@vscode/codicons/LICENSE

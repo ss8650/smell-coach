@@ -1,0 +1,5 @@
+error: invalid value 'XYZ999' for '[RULE]'
+
+  tip: a similar value exists: 'E999'
+
+For more information, try '--help'.

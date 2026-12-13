@@ -1,0 +1,74 @@
+{
+  "description": "Prepared investigation results for this small shop project only. Every explanation, decline, suggestion and step below was written by hand; none came from a model. Fixture investigation answers only when the workspace's sources match these files exactly.",
+  "producer": "fixture:scenario-investigation",
+  "version": 1,
+  "sources": ["orders.py", "log_setup.py", "cli.py"],
+  "scenarios": [
+    {
+      "id": "orders-print-conclusion",
+      "operation": "explain",
+      "finding": { "code": "T201", "file": "orders.py", "line": 7 },
+      "steps": [
+        { "kind": "readRange", "target": "orders.py:4-9", "summary": "Read place_order" },
+        { "kind": "search", "target": "logger", "summary": "3 matches in 2 files" },
+        { "kind": "readRange", "target": "log_setup.py:1-3", "summary": "Read the project logger" }
+      ],
+      "outcome": {
+        "kind": "conclusion",
+        "text": "This print in place_order writes to standard output on every order, while the same function already reports through the project's logger from log_setup.py. Callers cannot silence or redirect a print, so library code usually logs instead.",
+        "evidence": [
+          { "file": "orders.py", "startLine": 4, "endLine": 9 },
+          { "file": "log_setup.py", "startLine": 1, "endLine": 3 }
+        ],
+        "uncertainty": "The evidence does not show whether anything reads this message from standard output."
+      }
+    },
+    {
+      "id": "orders-print-suggested",
+      "operation": "suggest",
+      "finding": { "code": "T201", "file": "orders.py", "line": 7 },
+      "steps": [
+        { "kind": "readRange", "target": "orders.py:4-9", "summary": "Read place_order" },
+        { "kind": "readRange", "target": "log_setup.py:1-3", "summary": "Read the project logger" },
+        { "kind": "other", "target": "orders.py", "summary": "Prepared one edit" }
+      ],
+      "outcome": {
+        "kind": "suggested",
+        "reason": "Report the placed order through the project's logger instead of printing it.",
+        "evidence": [
+          { "file": "orders.py", "startLine": 4, "endLine": 9 },
+          { "file": "log_setup.py", "startLine": 1, "endLine": 3 }
+        ],
+        "uncertainty": "Anything that read this message from standard output will no longer see it there.",
+        "edits": [{ "file": "orders.py", "replacementFrom": "suggested/orders.py" }]
+      }
+    },
+    {
+      "id": "cli-print-decline",
+      "operation": "explain",
+      "finding": { "code": "T201", "file": "cli.py", "line": 8 },
+      "steps": [
+        { "kind": "readRange", "target": "cli.py:6-13", "summary": "Read main and the entry point" },
+        { "kind": "references", "target": "main", "summary": "1 reference in cli.py" }
+      ],
+      "outcome": {
+        "kind": "decline",
+        "reason": "This print is the command's output: main is the script's entry point and prints the order ID for the shell. Replacing it with logging would change what the command prints.",
+        "evidence": [{ "file": "cli.py", "startLine": 6, "endLine": 13 }],
+        "uncertainty": "Whether the project wants a different output format is not visible in the code."
+      }
+    },
+    {
+      "id": "cli-print-no-change",
+      "operation": "suggest",
+      "finding": { "code": "T201", "file": "cli.py", "line": 8 },
+      "steps": [{ "kind": "readRange", "target": "cli.py:6-13", "summary": "Read main and the entry point" }],
+      "outcome": {
+        "kind": "noChange",
+        "reason": "The print is the command-line tool's intended output, so no change is suggested.",
+        "evidence": [{ "file": "cli.py", "startLine": 6, "endLine": 13 }],
+        "uncertainty": "Whether the project wants a different output format is not visible in the code."
+      }
+    }
+  ]
+}

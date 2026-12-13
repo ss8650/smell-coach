@@ -1,0 +1,23 @@
+{
+  "name": "missing-type-self",
+  "code": "ANN101",
+  "linter": "flake8-annotations",
+  "summary": "Missing type annotation for `{name}` in method",
+  "message_formats": [
+    "Missing type annotation for `{name}` in method"
+  ],
+  "fix": "Fix is not available.",
+  "fix_availability": "None",
+  "explanation": "## Removed\nThis rule has been removed because type checkers can infer this type without annotation.\n\n## What it does\nChecks that instance method `self` arguments have type annotations.\n\n## Why is this bad?\nType annotations are a good way to document the types of function arguments. They also\nhelp catch bugs, when used alongside a type checker, by ensuring that the types of\nany provided arguments match expectation.\n\nNote that many type checkers will infer the type of `self` automatically, so this\nannotation is not strictly necessary.\n\n## Example\n\n```python\nclass Foo:\n    def bar(self): ...\n```\n\nUse instead:\n\n```python\nclass Foo:\n    def bar(self: \"Foo\"): ...\n```\n",
+  "preview": false,
+  "status": {
+    "Removed": {
+      "since": "0.8.0"
+    }
+  },
+  "category": "pedantic",
+  "source_location": {
+    "file": "crates/ruff_linter/src/rules/flake8_annotations/rules/definition.rs",
+    "line": 154
+  }
+}

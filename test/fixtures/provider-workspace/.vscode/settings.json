@@ -1,0 +1,5 @@
+{
+  "basedpyright.importStrategy": "useBundled",
+  "basedpyright.disableLanguageServices": false,
+  "python.languageServer": "None"
+}

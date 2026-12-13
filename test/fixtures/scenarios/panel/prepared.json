@@ -1,0 +1,33 @@
+{
+	"_comment": "Prepared panel content for the panel tests. Paths are relative to the workspace folder; lines refer to test/fixtures/workspace/print_usage.py. Content is illustrative, not model output.",
+	"evidence": [
+		{ "file": "print_usage.py", "startLine": 4, "endLine": 5 },
+		{ "file": "print_usage.py", "startLine": 9, "endLine": 9 }
+	],
+	"steps": [
+		{ "kind": "readRange", "target": "print_usage.py:4-5", "summary": "Read the enclosing function", "status": "succeeded" },
+		{ "kind": "search", "target": "logging", "summary": "Searched the project for a logger", "status": "succeeded" },
+		{ "kind": "references", "target": "greet", "summary": "Found callers of greet", "status": "running" }
+	],
+	"conclusion": {
+		"text": "`greet` writes straight to standard output. It is library code, so callers can't silence or redirect the message.",
+		"uncertainty": "No caller of `greet` was found, so it may be a script entry point."
+	},
+	"decline": {
+		"reason": "`farewell` is only called from the command-line entry point, where printing is the intended output.",
+		"uncertainty": ""
+	},
+	"suggestion": {
+		"reason": "Return the greeting and let the caller decide where it goes.",
+		"uncertainty": "Callers outside this project would need updating.",
+		"replacement": "\"\"\"T201: print calls in library code.\"\"\"\n\n\ndef greet(name):\n    return f\"Hello, {name}\"\n"
+	},
+	"noChange": {
+		"reason": "Printing is this function's purpose; a change would not help."
+	},
+	"checks": [
+		{ "id": "syntax", "name": "Python syntax", "required": true },
+		{ "id": "selectedFindingRemoved", "name": "Selected finding removed", "required": true },
+		{ "id": "noNewSelectedSmell", "name": "No new findings of the selected smell type", "required": true }
+	]
+}

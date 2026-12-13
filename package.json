@@ -1,0 +1,305 @@
+{
+  "name": "smell-coach",
+  "displayName": "SmellCoach",
+  "description": "Understand Ruff code smells in context.",
+  "version": "0.0.1",
+  "publisher": "smell-coach",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.140.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/*.py",
+    "onLanguage:python",
+    "workspaceContains:**/*.rb",
+    "onLanguage:ruby"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "SmellCoach",
+      "properties": {
+        "smellCoach.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "markdownDescription": "Show SmellCoach's findings: the Code Smells tree, Problems entries and quick fixes. Turned off, analysis keeps running in the background, so turning it back on is instant. Toggle it from the status bar item or **SmellCoach: Turn Off** / **Turn On**."
+        },
+        "smellCoach.ruff.extraSmellTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "markdownDescription": "Ruff rule codes to report besides the demo smell types (`T201`, `PLR6301`, `C901`, `PLR0911`–`PLR0915`), for example `PLR0914`. They run at Ruff's default thresholds and are labelled **Not evaluated**. Codes the project's Ruff doesn't know are skipped and named in the SmellCoach output channel."
+        },
+        "smellCoach.model.provider": {
+          "type": "string",
+          "enum": [
+            "local",
+            "hosted"
+          ],
+          "default": "local",
+          "scope": "application",
+          "enumDescriptions": [
+            "A local model through Ollama's OpenAI-compatible API. No key; code stays on this machine.",
+            "A hosted OpenAI-compatible API. Needs an API key (SmellCoach: Set API Key); code is sent to the provider."
+          ],
+          "markdownDescription": "The model behind **Explain** and **Suggest change**. `local`: Ollama, default model `qwen2.5-coder:3b` at `http://127.0.0.1:11434/v1`. `hosted`: an OpenAI-compatible API, default model `gpt-6-luna` at `https://api.openai.com/v1`, with the key from **SmellCoach: Set API Key**."
+        },
+        "smellCoach.model.baseUrl": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "markdownDescription": "The OpenAI-compatible API base URL, up to and including `/v1`. Empty uses the provider's default (`http://127.0.0.1:11434/v1` for local, `https://api.openai.com/v1` for hosted). The API key is never stored here."
+        },
+        "smellCoach.model.name": {
+          "type": "string",
+          "default": "",
+          "scope": "window",
+          "markdownDescription": "The model name the server expects. Empty uses the provider's default (`qwen2.5-coder:3b` for local, `gpt-6-luna` for hosted). For local, pull it first: `ollama pull <name>`."
+        }
+      }
+    },
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "smellCoachPanel",
+          "title": "Code Smells",
+          "icon": "$(lightbulb)"
+        }
+      ]
+    },
+    "views": {
+      "smellCoachPanel": [
+        {
+          "id": "smellCoachFindings",
+          "name": "Code Smells",
+          "icon": "$(lightbulb)",
+          "contextualTitle": "SmellCoach"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "smellCoach.showDocumentation",
+        "title": "Show Smell Documentation",
+        "category": "SmellCoach"
+      },
+      {
+        "command": "smellCoach.rescanWorkspace",
+        "title": "Rescan Workspace",
+        "category": "SmellCoach",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "smellCoach.showOutput",
+        "title": "Show Output",
+        "category": "SmellCoach"
+      },
+      {
+        "command": "smellCoach.turnOff",
+        "title": "Turn Off",
+        "category": "SmellCoach"
+      },
+      {
+        "command": "smellCoach.turnOn",
+        "title": "Turn On",
+        "category": "SmellCoach"
+      },
+      {
+        "command": "smellCoach.filterAll",
+        "title": "Show All Findings",
+        "category": "SmellCoach"
+      },
+      {
+        "command": "smellCoach.filterNeedsJudgement",
+        "title": "Show Findings That Need Judgement",
+        "category": "SmellCoach"
+      },
+      {
+        "command": "smellCoach.filterCurrentFile",
+        "title": "Show Findings in Current File",
+        "category": "SmellCoach"
+      },
+      {
+        "command": "smellCoach.explain",
+        "title": "Explain",
+        "category": "SmellCoach"
+      },
+      {
+        "command": "smellCoach.suggestChange",
+        "title": "Suggest change",
+        "category": "SmellCoach"
+      },
+      {
+        "command": "smellCoach.previewChange",
+        "title": "Preview change",
+        "category": "SmellCoach"
+      },
+      {
+        "command": "smellCoach.cancelInvestigation",
+        "title": "Cancel investigation",
+        "category": "SmellCoach"
+      },
+      {
+        "command": "smellCoach.revealEvidence",
+        "title": "Reveal evidence",
+        "category": "SmellCoach"
+      },
+      {
+        "command": "smellCoach.setApiKey",
+        "title": "Set API Key",
+        "category": "SmellCoach"
+      },
+      {
+        "command": "smellCoach.clearApiKey",
+        "title": "Clear API Key",
+        "category": "SmellCoach"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "smellCoach.filterMenu",
+        "label": "Filter",
+        "icon": "$(filter)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "submenu": "smellCoach.filterMenu",
+          "when": "view == smellCoachFindings",
+          "group": "navigation@1"
+        },
+        {
+          "command": "smellCoach.rescanWorkspace",
+          "when": "view == smellCoachFindings",
+          "group": "navigation@2"
+        }
+      ],
+      "smellCoach.filterMenu": [
+        {
+          "command": "smellCoach.filterAll",
+          "when": "smellCoach.filter != all",
+          "group": "filter@1"
+        },
+        {
+          "command": "smellCoach.filterNeedsJudgement",
+          "when": "smellCoach.filter != needsJudgement",
+          "group": "filter@2"
+        },
+        {
+          "command": "smellCoach.filterCurrentFile",
+          "when": "smellCoach.filter != currentFile",
+          "group": "filter@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "smellCoach.showDocumentation",
+          "when": "false"
+        },
+        {
+          "command": "smellCoach.filterAll",
+          "when": "smellCoach.filter != all"
+        },
+        {
+          "command": "smellCoach.filterNeedsJudgement",
+          "when": "smellCoach.filter != needsJudgement"
+        },
+        {
+          "command": "smellCoach.filterCurrentFile",
+          "when": "smellCoach.filter != currentFile"
+        },
+        {
+          "command": "smellCoach.explain",
+          "when": "smellCoach.applicationReady && smellCoach.hasFinding"
+        },
+        {
+          "command": "smellCoach.suggestChange",
+          "when": "smellCoach.applicationReady && smellCoach.hasFinding"
+        },
+        {
+          "command": "smellCoach.previewChange",
+          "when": "false"
+        },
+        {
+          "command": "smellCoach.cancelInvestigation",
+          "when": "smellCoach.applicationReady && smellCoach.investigationRunning"
+        },
+        {
+          "command": "smellCoach.revealEvidence",
+          "when": "false"
+        },
+        {
+          "command": "smellCoach.turnOff",
+          "when": "smellCoach.enabled"
+        },
+        {
+          "command": "smellCoach.turnOn",
+          "when": "!smellCoach.enabled"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "smellCoach.explain",
+          "when": "view == smellCoachFindings && viewItem == smellCoach.finding && smellCoach.applicationReady",
+          "group": "investigate@1"
+        },
+        {
+          "command": "smellCoach.suggestChange",
+          "when": "view == smellCoachFindings && viewItem == smellCoach.finding && smellCoach.applicationReady",
+          "group": "investigate@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run bundle -- --production",
+    "bundle": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.domain.json --noEmit && tsc -p src/webview/tsconfig.json",
+    "compile-tests": "tsc -p tsconfig.json",
+    "lint": "eslint src test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "fixture": "node scripts/setup-fixture.mjs",
+    "fixture:workspace": "node scripts/fixture-workspace.mjs",
+    "pretest": "npm run typecheck && npm run lint && npm run format:check && npm run compile-tests && npm run bundle",
+    "test": "npm run test:unit && npm run test:host",
+    "test:unit": "mocha --ui tdd \"out/test/unit/**/*.test.js\"",
+    "test:host": "vscode-test",
+    "provider": "node scripts/setup-provider.mjs",
+    "test:host:provider": "npm run provider && vscode-test --config .vscode-test.provider.mjs",
+    "package:ls": "npm run bundle -- --production && vsce ls --tree"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.140.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.5.0",
+    "eslint-config-prettier": "^10.1.9",
+    "mocha": "11.8.0",
+    "prettier": "3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "dependencies": {
+    "@vscode/codicons": "^0.0.46-24",
+    "highlight.js": "^11.12.0",
+    "markdown-it": "^14.3.3",
+    "preact": "^11.3.0",
+    "zod": "^4.6.7"
+  }
+}

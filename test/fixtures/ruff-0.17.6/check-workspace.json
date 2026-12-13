@@ -1,0 +1,167 @@
+[
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 13,
+      "row": 4
+    },
+    "filename": "/work/project/complexity.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 4
+    },
+    "message": "`classify` is too complex (11 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 4,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "PLR0911",
+    "end_location": {
+      "column": 13,
+      "row": 4
+    },
+    "filename": "/work/project/complexity.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 4
+    },
+    "message": "Too many return statements (11 > 6)",
+    "name": "too-many-return-statements",
+    "noqa_row": 4,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/too-many-return-statements"
+  },
+  {
+    "cell": null,
+    "code": "PLR6301",
+    "end_location": {
+      "column": 14,
+      "row": 5
+    },
+    "filename": "/work/project/no_self_use.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 5
+    },
+    "message": "Method `total` could be a function, class method, or static method",
+    "name": "no-self-use",
+    "noqa_row": 5,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/no-self-use"
+  },
+  {
+    "cell": null,
+    "code": "T201",
+    "end_location": {
+      "column": 10,
+      "row": 5
+    },
+    "filename": "/work/project/print_usage.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "pass",
+          "end_location": {
+            "column": 28,
+            "row": 5
+          },
+          "location": {
+            "column": 5,
+            "row": 5
+          }
+        }
+      ],
+      "message": "Remove `print`"
+    },
+    "location": {
+      "column": 5,
+      "row": 5
+    },
+    "message": "`print` found",
+    "name": "print",
+    "noqa_row": 5,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/print"
+  },
+  {
+    "cell": null,
+    "code": "T201",
+    "end_location": {
+      "column": 10,
+      "row": 9
+    },
+    "filename": "/work/project/print_usage.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "pass",
+          "end_location": {
+            "column": 30,
+            "row": 9
+          },
+          "location": {
+            "column": 5,
+            "row": 9
+          }
+        }
+      ],
+      "message": "Remove `print`"
+    },
+    "location": {
+      "column": 5,
+      "row": 9
+    },
+    "message": "`print` found",
+    "name": "print",
+    "noqa_row": 9,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/print"
+  },
+  {
+    "cell": null,
+    "code": null,
+    "end_location": {
+      "column": 13,
+      "row": 4
+    },
+    "filename": "/work/project/syntax_error.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 4
+    },
+    "message": "Expected a parameter or the end of the parameter list",
+    "name": "invalid-syntax",
+    "noqa_row": null,
+    "severity": "error",
+    "url": null
+  },
+  {
+    "cell": null,
+    "code": null,
+    "end_location": {
+      "column": 1,
+      "row": 5
+    },
+    "filename": "/work/project/syntax_error.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 4
+    },
+    "message": "Expected `)`, found newline",
+    "name": "invalid-syntax",
+    "noqa_row": null,
+    "severity": "error",
+    "url": null
+  }
+]

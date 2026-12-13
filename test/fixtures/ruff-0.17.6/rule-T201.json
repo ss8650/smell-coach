@@ -1,0 +1,23 @@
+{
+  "name": "print",
+  "code": "T201",
+  "linter": "flake8-print",
+  "summary": "`print` found",
+  "message_formats": [
+    "`print` found"
+  ],
+  "fix": "Fix is sometimes available.",
+  "fix_availability": "Sometimes",
+  "explanation": "## What it does\nChecks for `print` statements.\n\n## Why is this bad?\n`print` statements used for debugging should be omitted from production\ncode. They can lead the accidental inclusion of sensitive information in\nlogs, and are not configurable by clients, unlike `logging` statements.\n\n`print` statements used to produce output as a part of a command-line\ninterface program are not typically a problem.\n\n## Example\n```python\ndef sum_less_than_four(a, b):\n    print(f\"Calling sum_less_than_four\")\n    return a + b < 4\n```\n\nThe automatic fix will remove the print statement entirely:\n\n```python\ndef sum_less_than_four(a, b):\n    return a + b < 4\n```\n\nTo keep the line for logging purposes, instead use something like:\n\n```python\nimport logging\n\nlogger = logging.getLogger(__name__)\n\n\ndef sum_less_than_four(a, b):\n    logger.debug(\"Calling sum_less_than_four\")\n    return a + b < 4\n\n\nif __name__ == \"__main__\":\n    logging.basicConfig(level=logging.INFO)\n```\n\n## Fix safety\nThis rule's fix is marked as unsafe, as it will remove `print` statements\nthat are used beyond debugging purposes.\n",
+  "preview": false,
+  "status": {
+    "Stable": {
+      "since": "v0.0.57"
+    }
+  },
+  "category": "restriction",
+  "source_location": {
+    "file": "crates/ruff_linter/src/rules/flake8_print/rules/print_call.rs",
+    "line": 57
+  }
+}

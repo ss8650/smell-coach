@@ -1,0 +1,23 @@
+{
+  "name": "no-self-use",
+  "code": "PLR6301",
+  "linter": "Pylint",
+  "summary": "Method `{method_name}` could be a function, class method, or static method",
+  "message_formats": [
+    "Method `{method_name}` could be a function, class method, or static method"
+  ],
+  "fix": "Fix is not available.",
+  "fix_availability": "None",
+  "explanation": "## What it does\nChecks for the presence of unused `self` parameter in methods definitions.\n\n## Why is this bad?\nUnused `self` parameters are usually a sign of a method that could be\nreplaced by a function, class method, or static method.\n\nThis rule exempts methods decorated with [`@typing.override`][override].\nConverting an instance method into a static method or class method may\ncause type checkers to complain about a violation of the Liskov\nSubstitution Principle if it means that the method now incompatibly\noverrides a method defined on a superclass. Explicitly decorating an\noverriding method with `@override` signals to Ruff that the method is\nintended to override a superclass method and that a type checker will\nenforce that it does so; Ruff therefore knows that it should not enforce\nrules about unused `self` parameters on such methods.\n\n## Example\n```python\nclass Person:\n    def greeting(self):\n        print(\"Greetings friend!\")\n```\n\nUse instead:\n```python\ndef greeting():\n    print(\"Greetings friend!\")\n```\n\nor\n\n```python\nclass Person:\n    @staticmethod\n    def greeting():\n        print(\"Greetings friend!\")\n```\n\n## Options\n\nThe rule will not trigger on methods that are already marked as static or class methods.\n\n- `lint.pep8-naming.classmethod-decorators`\n- `lint.pep8-naming.staticmethod-decorators`\n\n[override]: https://docs.python.org/3/library/typing.html#typing.override\n",
+  "preview": true,
+  "status": {
+    "Preview": {
+      "since": "v0.0.286"
+    }
+  },
+  "category": "pedantic",
+  "source_location": {
+    "file": "crates/ruff_linter/src/rules/pylint/rules/no_self_use.rs",
+    "line": 61
+  }
+}

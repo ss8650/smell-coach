@@ -1,0 +1,11 @@
+{
+  // Proves src/domain/, src/pipeline/ and src/providers/ compile without vscode: 'vscode'
+  // resolves to an empty module, so using it is a compile error.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "noEmit": true,
+    "paths": { "vscode": ["./scripts/no-vscode.d.ts"] }
+  },
+  "include": ["src/domain/**/*.ts", "src/pipeline/**/*.ts", "src/providers/**/*.ts", "src/contributions.ts"]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "too-many-locals",
+  "code": "PLR0914",
+  "linter": "Pylint",
+  "summary": "Too many local variables ({current_amount} > {max_amount})",
+  "message_formats": [
+    "Too many local variables ({current_amount} > {max_amount})"
+  ],
+  "fix": "Fix is not available.",
+  "fix_availability": "None",
+  "explanation": "## What it does\nChecks for functions that include too many local variables.\n\nBy default, this rule allows up to fifteen locals, as configured by the\n[`lint.pylint.max-locals`] option.\n\n## Why is this bad?\nFunctions with many local variables are harder to understand and maintain.\n\nConsider refactoring functions with many local variables into smaller\nfunctions with fewer assignments.\n\n## Options\n- `lint.pylint.max-locals`\n",
+  "preview": true,
+  "status": {
+    "Preview": {
+      "since": "v0.1.9"
+    }
+  },
+  "category": "pedantic",
+  "source_location": {
+    "file": "crates/ruff_linter/src/rules/pylint/rules/too_many_locals.rs",
+    "line": 23
+  }
+}

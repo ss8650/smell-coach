@@ -72,7 +72,3 @@ npx vsce package --allow-missing-repository
 
 Packaging runs the production build and creates `smell-coach-0.0.1.vsix` in
 the repository root. Install it using the VS Code command above.
-
-## Licence
-
-MIT. See the LICENSE file in the [source repository](https://github.com/ss8650/smell-coach).
